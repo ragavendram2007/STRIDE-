@@ -6,7 +6,7 @@ A sensor-trust-aware, vehicle-specific road-risk intelligence platform combining
 
 ## 1. Theme and Problem
 
-**Theme:** Smart Urban Infrastructure, Disaster Resilience & Road Safety
+**Theme:** Safer Speeds on Rural Roads and Highways
 
 Heavy rainfall, drainage failures, and hidden subsurface soil erosion create dangerous road cavities, sinkholes, and flooded corridors—often invisible beneath standing water. Traditional road-monitoring systems suffer from three critical flaws:
 - **False-Safe Blind Spots:** Missing, offline, or faulty sensor readings are frequently treated as `0` (safe), silently marking unmonitored roads as `SAFE`.
@@ -166,29 +166,13 @@ Or forward a simulator JSON payload file:
 | 7. Low battery (`12%`) | `6.0` (`SAFE`) | `PARTIAL` (`0.85`) | `LOW / LOW / LOW / LOW` |
 | 8. Recovery to normal | `3.8` (`SAFE`) | `TRUSTED` (`1.0`) | `LOW / LOW / LOW / LOW` |
 
-### Frontend Build & Browser Verification
-- **Vite Production Build (`npm run build`):** Succeeded in `13.12s` with 0 errors.
-- **Live Browser QA:** All 5 pages verified with 0 console errors and 0 failed HTTP requests.
 
-### Where It Fails / Current Limitations
-- **Simulation Assumptions:** Risk weights, vehicle vulnerability profiles, speed advisories, and linear erosion slopes are configurable simulation assumptions—not scientifically calibrated civil-engineering or certified road-safety limits.
-- **Abstract Network Topology:** NetworkX nodes (`N1`–`N7`) are schematic graph nodes without GPS coordinates or live traffic feeds.
-- **Polling vs Real-Time Push:** Dashboard updates use 30-second polling and a manual Refresh button rather than WebSockets.
-- **Forecasting History Requirement:** Erosion trend estimation intentionally refuses to predict when fewer than `MIN_FORECAST_POINTS` (`4`) historical readings are stored.
-
----
 
 ## 7. Demo and Pitch Links
 
-- **Live Demo Video:** *Add video link here (e.g., YouTube / Google Drive)*
-- **Pitch Deck:** *Add presentation deck link here*
+- **Live Demo Video:** **
 - **GitHub Repository:** https://github.com/ragavendram2007/STRIDE-
 
 ---
 
-## 8. Team
 
-| Member | Role & Contributions |
-|---|---|
-| **Ragavendra M** | System Architecture, FastAPI Intelligence Backend (Sensor Trust, Risk, Vehicle Risk, Speed Advisory, Erosion Forecast, NetworkX Routing, Repair Priority), SQLite Persistence, React Command Platform, E2E Integration |
-| **Hardware / Simulator Teammate** | TerraProbe Sentinel Tile v1.0 Hardware Simulation & Sensor Logic |
