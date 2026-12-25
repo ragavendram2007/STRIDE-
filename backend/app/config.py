@@ -7,6 +7,7 @@ and software demonstration. They are NOT scientifically calibrated or certified
 civil-engineering / road-safety limits.
 """
 
+import os
 from typing import Dict, List
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -75,12 +76,15 @@ class Settings(BaseSettings):
     APP_NAME: str = "STRIDE Intelligence Backend"
     APP_VERSION: str = "1.0.0"
     DEBUG: bool = True
-    DATABASE_URL: str = "sqlite:///./stride.db"
+    DATABASE_URL: str = (
+        "sqlite:////tmp/stride.db" if os.getenv("VERCEL") == "1" else "sqlite:///./stride.db"
+    )
     CORS_ORIGINS: List[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
+        "*",
     ]
     LOG_LEVEL: str = "INFO"
 
