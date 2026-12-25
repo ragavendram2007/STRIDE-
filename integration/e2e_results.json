@@ -1,0 +1,397 @@
+﻿{
+  "scenarios": [
+    {
+      "scenario": "1. Normal dry-road condition",
+      "input": {
+        "tile_id": "R001",
+        "timestamp": "2026-12-25T18:13:21.935836+00:00",
+        "form_subsurface_trench": "OFF",
+        "rain_and_flood_water": "OFF",
+        "spring_plunger_rod": "RETRACTED (UP)",
+        "internal_micro_switch": "OPEN",
+        "flood_ultrasonic": "DRY (0)",
+        "water_depth_cm": 0.0,
+        "probe_depth_cm": 0.0,
+        "battery_percent": 92,
+        "esp32_power_mode": "ACTIVE",
+        "sensor_status": "ACTIVE",
+        "xray_cutaway_view": "ON"
+      },
+      "reading_id": 1,
+      "adapter_notes": [
+        "Ignored visualization-only setting 'xray_cutaway_view' (not a physical hazard)."
+      ],
+      "history_count": 1,
+      "hazard": {
+        "score": 3.8,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 1.0,
+        "status": "TRUSTED",
+        "anomalies": []
+      },
+      "vehicle_risk": {
+        "two_wheeler": "LOW",
+        "car": "LOW",
+        "heavy_vehicle": "LOW",
+        "ambulance": "LOW"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 50.0,
+        "car_kmph": 60.0,
+        "heavy_vehicle_kmph": 45.0,
+        "ambulance_kmph": 65.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 3.8,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "2. Rain and flood activated",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:13:31.935836+00:00",
+        "trench_active": false,
+        "rain_flood_active": true,
+        "plunger_position": "RETRACTED",
+        "microswitch_state": "OPEN",
+        "flood_sensor_state": "WET",
+        "water_depth_cm": 18.0,
+        "probe_depth_cm": 0.0,
+        "battery_percent": 90,
+        "power_mode": "ACTIVE",
+        "sensor_status": "ACTIVE"
+      },
+      "reading_id": 2,
+      "adapter_notes": [],
+      "history_count": 2,
+      "hazard": {
+        "score": 37.5,
+        "level": "WARNING",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 1.0,
+        "status": "TRUSTED",
+        "anomalies": []
+      },
+      "vehicle_risk": {
+        "two_wheeler": "MEDIUM",
+        "car": "LOW",
+        "heavy_vehicle": "MEDIUM",
+        "ambulance": "MEDIUM"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 15.0,
+        "car_kmph": 25.0,
+        "heavy_vehicle_kmph": 15.0,
+        "ambulance_kmph": 25.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 37.5,
+        "level": "WARNING",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "3. Trench activated with flood conditions",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:13:41.935836+00:00",
+        "trench_active": true,
+        "rain_flood_active": true,
+        "plunger_position": "EXTENDED",
+        "microswitch_state": "CLOSED",
+        "flood_sensor_state": "WET",
+        "water_depth_cm": 24.0,
+        "probe_depth_cm": null,
+        "battery_percent": 88,
+        "power_mode": "ACTIVE",
+        "sensor_status": "ACTIVE"
+      },
+      "reading_id": 3,
+      "adapter_notes": [],
+      "history_count": 3,
+      "hazard": {
+        "score": 88.3,
+        "level": "DANGER",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 0.95,
+        "status": "PARTIAL",
+        "anomalies": []
+      },
+      "vehicle_risk": {
+        "two_wheeler": "CRITICAL",
+        "car": "HIGH",
+        "heavy_vehicle": "CRITICAL",
+        "ambulance": "CRITICAL"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 0.0,
+        "car_kmph": 0.0,
+        "heavy_vehicle_kmph": 0.0,
+        "ambulance_kmph": 0.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 88.3,
+        "level": "DANGER",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "4. Micro-switch fault",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:13:51.935836+00:00",
+        "trench_active": true,
+        "rain_flood_active": false,
+        "plunger_position": "EXTENDED",
+        "microswitch_state": "FAULT",
+        "flood_sensor_state": "DRY",
+        "water_depth_cm": 0.0,
+        "probe_depth_cm": null,
+        "battery_percent": 85,
+        "power_mode": "ACTIVE",
+        "sensor_status": "DEGRADED"
+      },
+      "reading_id": 4,
+      "adapter_notes": [],
+      "history_count": 4,
+      "hazard": {
+        "score": 65.8,
+        "level": "DANGER",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 0.35,
+        "status": "FAULTY",
+        "anomalies": [
+          "Sensor node reported DEGRADED status.",
+          "Internal micro-switch reported FAULT state."
+        ]
+      },
+      "vehicle_risk": {
+        "two_wheeler": "CRITICAL",
+        "car": "HIGH",
+        "heavy_vehicle": "CRITICAL",
+        "ambulance": "CRITICAL"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 20.0,
+        "car_kmph": 24.0,
+        "heavy_vehicle_kmph": 18.0,
+        "ambulance_kmph": 28.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 65.8,
+        "level": "DANGER",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "5. Flood sensor unavailable",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:14:01.935836+00:00",
+        "trench_active": false,
+        "rain_flood_active": false,
+        "plunger_position": "RETRACTED",
+        "microswitch_state": "OPEN",
+        "flood_sensor_state": null,
+        "water_depth_cm": null,
+        "probe_depth_cm": null,
+        "battery_percent": 82,
+        "power_mode": "DEEP_SLEEP",
+        "sensor_status": "ACTIVE"
+      },
+      "reading_id": 5,
+      "adapter_notes": [],
+      "history_count": 5,
+      "hazard": {
+        "score": 26.9,
+        "level": "WARNING",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 0.62,
+        "status": "PARTIAL",
+        "anomalies": []
+      },
+      "vehicle_risk": {
+        "two_wheeler": "MEDIUM",
+        "car": "LOW",
+        "heavy_vehicle": "LOW",
+        "ambulance": "LOW"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 20.0,
+        "car_kmph": 30.0,
+        "heavy_vehicle_kmph": 20.0,
+        "ambulance_kmph": 30.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 26.9,
+        "level": "WARNING",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "6. ESP32 offline",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:14:11.935836+00:00",
+        "trench_active": null,
+        "rain_flood_active": null,
+        "plunger_position": null,
+        "microswitch_state": null,
+        "flood_sensor_state": null,
+        "water_depth_cm": null,
+        "probe_depth_cm": null,
+        "battery_percent": null,
+        "power_mode": "DEEP_SLEEP",
+        "sensor_status": "OFFLINE"
+      },
+      "reading_id": 6,
+      "adapter_notes": [],
+      "history_count": 6,
+      "hazard": {
+        "score": 71.0,
+        "level": "UNKNOWN",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 0.0,
+        "status": "OFFLINE",
+        "anomalies": [
+          "Sensor node reported OFFLINE status."
+        ]
+      },
+      "vehicle_risk": {
+        "two_wheeler": "CRITICAL",
+        "car": "HIGH",
+        "heavy_vehicle": "CRITICAL",
+        "ambulance": "CRITICAL"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": null,
+        "car_kmph": null,
+        "heavy_vehicle_kmph": null,
+        "ambulance_kmph": null
+      },
+      "dashboard_r001_hazard": {
+        "score": 71.0,
+        "level": "UNKNOWN",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "7. Low battery",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:14:21.935836+00:00",
+        "trench_active": false,
+        "rain_flood_active": false,
+        "plunger_position": "RETRACTED",
+        "microswitch_state": "OPEN",
+        "flood_sensor_state": "DRY",
+        "water_depth_cm": 0.0,
+        "probe_depth_cm": 0.0,
+        "battery_percent": 12.0,
+        "power_mode": "ACTIVE",
+        "sensor_status": "ACTIVE"
+      },
+      "reading_id": 7,
+      "adapter_notes": [],
+      "history_count": 7,
+      "hazard": {
+        "score": 6.0,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 0.85,
+        "status": "PARTIAL",
+        "anomalies": [
+          "Low battery (12.0% < 20.0%)."
+        ]
+      },
+      "vehicle_risk": {
+        "two_wheeler": "LOW",
+        "car": "LOW",
+        "heavy_vehicle": "LOW",
+        "ambulance": "LOW"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 40.0,
+        "car_kmph": 50.0,
+        "heavy_vehicle_kmph": 35.0,
+        "ambulance_kmph": 55.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 6.0,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    },
+    {
+      "scenario": "8. Recovery from fault to normal operation",
+      "input": {
+        "road_id": "R001",
+        "timestamp": "2026-12-25T18:14:31.935836+00:00",
+        "trench_active": false,
+        "rain_flood_active": false,
+        "plunger_position": "RETRACTED",
+        "microswitch_state": "OPEN",
+        "flood_sensor_state": "DRY",
+        "water_depth_cm": 0.0,
+        "probe_depth_cm": 0.0,
+        "battery_percent": 95.0,
+        "power_mode": "ACTIVE",
+        "sensor_status": "ACTIVE"
+      },
+      "reading_id": 8,
+      "adapter_notes": [],
+      "history_count": 8,
+      "hazard": {
+        "score": 3.8,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      },
+      "sensor_trust": {
+        "confidence": 1.0,
+        "status": "TRUSTED",
+        "anomalies": []
+      },
+      "vehicle_risk": {
+        "two_wheeler": "LOW",
+        "car": "LOW",
+        "heavy_vehicle": "LOW",
+        "ambulance": "LOW"
+      },
+      "speed_advisory": {
+        "two_wheeler_kmph": 50.0,
+        "car_kmph": 60.0,
+        "heavy_vehicle_kmph": 45.0,
+        "ambulance_kmph": 65.0
+      },
+      "dashboard_r001_hazard": {
+        "score": 3.8,
+        "level": "SAFE",
+        "simulation_disclaimer": "Simulation assumption score (0-100); not a scientifically calibrated road-safety limit."
+      }
+    }
+  ],
+  "duplicate_check": {
+    "reading_id": 8,
+    "adapter_notes": [
+      "Updated existing reading for matching (road_id, timestamp) to avoid duplicates."
+    ],
+    "history_count_after_dup": 8
+  }
+}
