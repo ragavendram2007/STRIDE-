@@ -171,6 +171,7 @@ Or forward a simulator JSON payload file:
 ## 7. Demo and Pitch Links
 
 - **Live Demo Video:** **
+- **TerraProbe Simulation:https://capable-sherbet-554fba.netlify.app**
 - **GitHub Repository:** https://github.com/ragavendram2007/STRIDE-
 
 ---
